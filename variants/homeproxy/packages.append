@@ -28,3 +28,6 @@ CONFIG_PACKAGE_kmod-ath11k-pci=n
 CONFIG_PACKAGE_wpad-basic-mbedtls=n
 CONFIG_PACKAGE_wpad-openssl=n
 CONFIG_PACKAGE_ipq-wifi-zn_m2=n
+
+# ---- sing-box 1.14 full: naive outbound 依赖 libcronet（LibWrt 25.12 feed 没有），关掉 ----
+CONFIG_SING_BOX_BUILD_NAIVE_OUTBOUND=n

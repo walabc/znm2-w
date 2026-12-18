@@ -140,6 +140,7 @@ jobs:
           cat ../variants/homeproxy/packages.append >> .config
           make defconfig
           grep -q '^CONFIG_TARGET_qualcommax_ipq60xx_DEVICE_zn_m2=y' .config || { echo "target lost"; exit 1; }
+          grep -q '^# CONFIG_SING_BOX_BUILD_NAIVE_OUTBOUND is not set' .config || { echo "naive outbound must be disabled (libcronet missing in 25.12 feed)"; exit 1; }
           for p in luci-app-homeproxy sing-box luci-app-lucky luci-app-easytier easytier microsocks kmod-nft-fullcone; do
             grep -q "^CONFIG_PACKAGE_${p}=y" .config || { echo "MISSING CONFIG: $p"; exit 1; }
           done
