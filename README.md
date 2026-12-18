@@ -1,4 +1,4 @@
-# znm2-firmware
+# znm2-w
 
 ZN M2（Qualcomm IPQ6000，`qualcommax/ipq60xx`，`zn,m2`）的 LibWrt 25.12-nss 云编译仓库。
 
