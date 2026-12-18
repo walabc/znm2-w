@@ -115,8 +115,12 @@ jobs:
           SB=feeds/packages/net/sing-box/Makefile
           grep -q '^PKG_VERSION:=1.14.9$' "$SB" || { echo "sing-box master feed is not 1.14.9"; grep -E '^PKG_VERSION' "$SB"; exit 1; }
           grep -q '^PKG_HASH:=0ab5b568826632ee4e38354b269bf30d6737ac20639c48da03d4bc8c191beef3$' "$SB" || { echo "sing-box 1.14.9 hash mismatch"; exit 1; }
+          # naive outbound (full variant, def_bool y in master Makefile) needs libcronet,
+          # which does not exist in the LibWrt 25.12 packages feed -> default it off
+          sed -i '/^  config SING_BOX_BUILD_NAIVE_OUTBOUND$/{n;s/^  def_bool y$/  def_bool n/}' "$SB"
+          grep -A1 '^  config SING_BOX_BUILD_NAIVE_OUTBOUND$' "$SB" | grep -q 'def_bool n' || { echo "failed to disable naive outbound"; exit 1; }
           grep -E '^(PKG_VERSION|PKG_HASH)' "$SB"
-          echo "sing-box v1.14.9 core OK"
+          echo "sing-box v1.14.9 core OK (naive outbound disabled)"
 
       - name: Inject image files
         run: |
